@@ -4,8 +4,8 @@
   "monthNameArabic": "جمادى الثانية",
   "startDate": "2026-11-12",
   "endDate": "2026-12-10",
-  "currentDate": "Tuesday, December 1, 2026",
-  "currentHijriDay": 20,
+  "currentDate": "Wednesday, December 2, 2026",
+  "currentHijriDay": 21,
   "totalDays": 29,
   "dates": [
     {
@@ -212,5 +212,5 @@
       "gregorianYear": 2026
     }
   ],
-  "fetchedAt": "2026-12-01T09:12:35.370Z"
+  "fetchedAt": "2026-12-02T07:29:29.735Z"
 }
