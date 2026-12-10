@@ -29,11 +29,17 @@
 
 const fs = require('fs');
 const path = require('path');
+const { predictSighting } = require('./crescent');
 
 const ACJU_URL = 'https://www.acju.lk/calenders-en/';
 const ACJU_NEXT_MONTH_URL = 'https://www.acju.lk/wp-content/plugins/hijri-calendar-plugin/fetch_next_month.php';
 const ACJU_PREV_MONTH_URL = 'https://www.acju.lk/wp-content/plugins/hijri-calendar-plugin/fetch_previous_month.php';
 const API_PATH = path.join(__dirname, 'hijri-month.json');
+// The owner's call on when the next month starts, made in the Masjid Displays
+// dashboard when ACJU is late (firestore.rules: hijriDecisions, public get).
+// Keyed by the start date of the month being decided.
+const DECISIONS_URL = 'https://firestore.googleapis.com/v1/projects/success-call-a1c25/' +
+                      'databases/(default)/documents/hijriDecisions/';
 // Dropped beside the repo (gitignored) and uploaded as a CI artifact whenever
 // the page will not parse, so the next failure can be diagnosed from what the
 // runner actually received rather than from what a browser shows locally.
@@ -326,7 +332,7 @@ async function loadLatestAcjuMonth(existing) {
 
 // ── Building the stored record ─────────────────────────────────────────────
 
-function buildMonth(startDate, endDate, { provisional = false } = {}) {
+function buildMonth(startDate, endDate, { provisional = false, decidedBy = null, acjuMonth = null } = {}) {
   const totalDays = daysBetween(startDate, endDate) + 1;
   const { monthIndex, year } = identifyHijriMonth(startDate);
   const today = getSLToday();
@@ -361,7 +367,23 @@ function buildMonth(startDate, endDate, { provisional = false } = {}) {
   };
 
   if (provisional) record.provisional = true;
+  // Who chose dates ACJU has not published: 'owner' (dashboard) or 'prediction'.
+  if (decidedBy) record.decidedBy = decidedBy;
+  // The newest month ACJU has published — the one the dashboard decides the
+  // end of when ACJU is late with the next.
+  if (acjuMonth) record.acjuMonth = acjuMonth;
   return record;
+}
+
+/** Name and boundaries of the month ACJU is showing, as stored in `acjuMonth`. */
+function describeAcjuMonth(acju) {
+  const { monthIndex, year } = identifyHijriMonth(acju.startDate);
+  return {
+    hijriMonth: HIJRI_MONTHS[monthIndex],
+    hijriYear: year,
+    startDate: toISODate(acju.startDate),
+    endDate: toISODate(acju.endDate)
+  };
 }
 
 /**
@@ -369,19 +391,73 @@ function buildMonth(startDate, endDate, { provisional = false } = {}) {
  * forward from the day after it ended with a provisional 30-day month, which
  * the next run replaces as soon as ACJU catches up.
  */
-function buildProvisionalMonth(lastConfirmedStart, lastConfirmedEnd, today) {
-  // A 29-day month whose 30th day is today: ACJU has not announced the next
-  // month, so the crescent was not sighted and the month completes 30 days.
-  // Extend the same month by one day instead of starting a new one.
+function buildProvisionalMonth(lastConfirmedStart, lastConfirmedEnd, today, extras = {}) {
+  const options = { provisional: true, ...extras };
+  // The day after a 29-day month is either its 30th day (crescent not sighted)
+  // or day 1 of the next month, and ACJU has not said which. Predict it from
+  // the crescent's visibility over Colombo on the evening of day 29.
   if (lastConfirmedStart &&
       daysBetween(lastConfirmedStart, lastConfirmedEnd) + 1 === 29 &&
       daysBetween(lastConfirmedEnd, today) === 1) {
-    return buildMonth(lastConfirmedStart, addDays(lastConfirmedStart, 29), { provisional: true });
+    let sighted = false;
+    try {
+      const prediction = predictSighting(lastConfirmedEnd);
+      sighted = prediction.sighted;
+      console.log(`   Crescent on the evening of ${toISODate(lastConfirmedEnd)}: Yallop q ${prediction.q.toFixed(2)}, ` +
+                  `moon sets ${Math.round(prediction.lagMinutes)} min after the sun → ` +
+                  `${sighted ? 'likely sighted, new month today' : 'unlikely, day 30 today'}`);
+    } catch (err) {
+      warn(`Crescent prediction failed (${err.message}) — assuming day 30`);
+    }
+    if (!sighted) {
+      return buildMonth(lastConfirmedStart, addDays(lastConfirmedStart, 29), { ...options, decidedBy: 'prediction' });
+    }
+    return buildMonth(today, addDays(today, 29), { ...options, decidedBy: 'prediction' });
   }
   let start = addDays(lastConfirmedEnd, 1);
   // Guard against a long outage: keep stepping until the month covers today.
   while (daysBetween(start, today) >= 30) start = addDays(start, 30);
-  return buildMonth(start, addDays(start, 29), { provisional: true });
+  return buildMonth(start, addDays(start, 29), options);
+}
+
+/**
+ * The owner's decision for the month starting on `monthStart`: the date the
+ * next month starts, or null when there is none. Never throws — without a
+ * decision the run carries on with ACJU and the prediction.
+ */
+async function readOwnerDecision(monthStart) {
+  const id = toISODate(monthStart);
+  try {
+    const res = await fetch(DECISIONS_URL + id, { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
+    if (res.status === 404) return null;
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const body = await res.json();
+    const iso = body?.fields?.newMonthStart?.stringValue;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || '')) throw new Error(`unusable decision ${JSON.stringify(iso)}`);
+    const newMonthStart = parseISODate(iso);
+    const length = daysBetween(monthStart, newMonthStart);
+    if (length !== 29 && length !== 30) {
+      throw new Error(`decision makes the month starting ${id} ${length} days long`);
+    }
+    return { newMonthStart, length };
+  } catch (err) {
+    warn(`Could not read the owner's decision for ${id} (${err.message}) — ignoring it`);
+    return null;
+  }
+}
+
+/** The stored record the owner's decision calls for today. */
+function buildFromDecision(acju, decision, today, acjuMonth) {
+  const extras = { decidedBy: 'owner', acjuMonth };
+  if (daysBetween(today, decision.newMonthStart) > 0) {
+    // Still inside the decided month: the decision only fixes where it ends.
+    const end = addDays(decision.newMonthStart, -1);
+    const sameAsAcju = daysBetween(end, acju.endDate) === 0;
+    return buildMonth(acju.startDate, end, sameAsAcju ? { acjuMonth } : { provisional: true, ...extras });
+  }
+  let start = decision.newMonthStart;
+  while (daysBetween(start, today) >= 30) start = addDays(start, 30);
+  return buildMonth(start, addDays(start, 29), { provisional: true, ...extras });
 }
 
 function readExisting() {
@@ -427,7 +503,11 @@ function repairStored(existing) {
   try {
     const rebuilt = buildMonth(
       parseISODate(existing.startDate), parseISODate(existing.endDate),
-      { provisional: Boolean(existing.provisional) }
+      {
+        provisional: Boolean(existing.provisional),
+        decidedBy: existing.decidedBy || null,
+        acjuMonth: existing.acjuMonth || null
+      }
     );
     warn(`Stored month contradicted its own dates (${existing.startDate} → ${existing.endDate}) — rebuilt it`);
     save(rebuilt, existing);
@@ -470,6 +550,17 @@ function save(record, existing) {
   } catch (err) {
     // Neither source answered. Everything within a month is already derivable
     // from what is on disk, so this only bites at a month boundary.
+    // The owner's decision does not depend on ACJU being reachable.
+    const lastAcju = existing?.acjuMonth;
+    if (lastAcju?.startDate && lastAcju?.endDate) {
+      const known = { startDate: parseISODate(lastAcju.startDate), endDate: parseISODate(lastAcju.endDate) };
+      const decision = await readOwnerDecision(known.startDate);
+      if (decision) {
+        warn(`Could not read ACJU (${err.message}) — applying the owner's decision`);
+        save(buildFromDecision(known, decision, today, lastAcju), existing);
+        return;
+      }
+    }
     if (existing && coversDate(existing, today)) {
       warn(`Could not read ACJU (${err.message}) — the stored month still covers today, leaving it unchanged`);
       return;
@@ -490,15 +581,34 @@ function save(record, existing) {
     console.log(`   ACJU is showing ${toISODate(acju.startDate)} → ${toISODate(acju.endDate)} ` +
                 `(${acju.totalDays} days, via ${acju.source === 'api' ? 'calendar API' : 'page'})`);
 
+    const acjuMonth = describeAcjuMonth(acju);
+    // Keeping the stored month still refreshes which month ACJU is on, so the
+    // dashboard always offers the right month to decide.
+    const keep = (message) => {
+      console.log(message);
+      save({ ...existing, acjuMonth }, existing);
+    };
+
     if (daysBetween(acju.startDate, today) < 0) {
       // ACJU published next month ahead of time — today still belongs to the
       // month we already have, so keep it rather than storing a future month.
       if (existing && coversDate(existing, today)) {
-        console.log('⏭️  ACJU is already showing next month; keeping current data');
+        keep('⏭️  ACJU is already showing next month; keeping current data');
         return;
       }
       warn('ACJU is showing a future month and stored data does not cover today');
-      save(buildMonth(acju.startDate, acju.endDate), existing);
+      save(buildMonth(acju.startDate, acju.endDate, { acjuMonth }), existing);
+      return;
+    }
+
+    // ACJU has not published the month after this one yet (it would be
+    // showing it otherwise), so an owner's decision on when it starts wins
+    // over ACJU's estimated end date and over the prediction.
+    const decision = await readOwnerDecision(acju.startDate);
+    if (decision) {
+      console.log(`👤 Owner decided: ${acjuMonth.hijriMonth} has ${decision.length} days, ` +
+                  `next month starts ${toISODate(decision.newMonthStart)}`);
+      save(buildFromDecision(acju, decision, today, acjuMonth), existing);
       return;
     }
 
@@ -510,16 +620,16 @@ function save(record, existing) {
       const storedEnd = existing?.endDate ? parseISODate(existing.endDate) : null;
       const lastEnd = storedEnd && daysBetween(acju.endDate, storedEnd) > 0 ? storedEnd : acju.endDate;
       if (existing && coversDate(existing, today) && lastEnd === storedEnd) {
-        console.log('⏭️  ACJU is behind the stored month; keeping current data');
+        keep('⏭️  ACJU is behind the stored month; keeping current data');
         return;
       }
       console.log('🌙 ACJU has not published the new month yet — rolling forward provisionally');
       const lastStart = lastEnd === storedEnd ? parseISODate(existing.startDate) : acju.startDate;
-      save(buildProvisionalMonth(lastStart, lastEnd, today), existing);
+      save(buildProvisionalMonth(lastStart, lastEnd, today, { acjuMonth }), existing);
       return;
     }
 
-    save(buildMonth(acju.startDate, acju.endDate), existing);
+    save(buildMonth(acju.startDate, acju.endDate, { acjuMonth }), existing);
   } catch (error) {
     fail(error.message);
     process.exitCode = 1;
