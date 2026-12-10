@@ -1,216 +1,223 @@
 {
-  "hijriMonth": "Jumada al-Thani",
+  "hijriMonth": "Rajab",
   "hijriYear": "1448",
-  "monthNameArabic": "جمادى الثانية",
-  "startDate": "2026-11-12",
-  "endDate": "2026-12-10",
-  "currentDate": "Thursday, December 10, 2026",
-  "currentHijriDay": 29,
-  "totalDays": 29,
+  "monthNameArabic": "رجب",
+  "startDate": "2026-12-11",
+  "endDate": "2027-01-09",
+  "currentDate": "Friday, December 11, 2026",
+  "currentHijriDay": 1,
+  "totalDays": 30,
   "dates": [
     {
       "hijriDay": 1,
-      "gregorianDate": "November 12, 2026",
-      "gregorianMonth": "November",
-      "gregorianDay": 12,
+      "gregorianDate": "December 11, 2026",
+      "gregorianMonth": "December",
+      "gregorianDay": 11,
       "gregorianYear": 2026
     },
     {
       "hijriDay": 2,
-      "gregorianDate": "November 13, 2026",
-      "gregorianMonth": "November",
-      "gregorianDay": 13,
+      "gregorianDate": "December 12, 2026",
+      "gregorianMonth": "December",
+      "gregorianDay": 12,
       "gregorianYear": 2026
     },
     {
       "hijriDay": 3,
-      "gregorianDate": "November 14, 2026",
-      "gregorianMonth": "November",
-      "gregorianDay": 14,
+      "gregorianDate": "December 13, 2026",
+      "gregorianMonth": "December",
+      "gregorianDay": 13,
       "gregorianYear": 2026
     },
     {
       "hijriDay": 4,
-      "gregorianDate": "November 15, 2026",
-      "gregorianMonth": "November",
-      "gregorianDay": 15,
+      "gregorianDate": "December 14, 2026",
+      "gregorianMonth": "December",
+      "gregorianDay": 14,
       "gregorianYear": 2026
     },
     {
       "hijriDay": 5,
-      "gregorianDate": "November 16, 2026",
-      "gregorianMonth": "November",
-      "gregorianDay": 16,
+      "gregorianDate": "December 15, 2026",
+      "gregorianMonth": "December",
+      "gregorianDay": 15,
       "gregorianYear": 2026
     },
     {
       "hijriDay": 6,
-      "gregorianDate": "November 17, 2026",
-      "gregorianMonth": "November",
-      "gregorianDay": 17,
+      "gregorianDate": "December 16, 2026",
+      "gregorianMonth": "December",
+      "gregorianDay": 16,
       "gregorianYear": 2026
     },
     {
       "hijriDay": 7,
-      "gregorianDate": "November 18, 2026",
-      "gregorianMonth": "November",
-      "gregorianDay": 18,
+      "gregorianDate": "December 17, 2026",
+      "gregorianMonth": "December",
+      "gregorianDay": 17,
       "gregorianYear": 2026
     },
     {
       "hijriDay": 8,
-      "gregorianDate": "November 19, 2026",
-      "gregorianMonth": "November",
-      "gregorianDay": 19,
+      "gregorianDate": "December 18, 2026",
+      "gregorianMonth": "December",
+      "gregorianDay": 18,
       "gregorianYear": 2026
     },
     {
       "hijriDay": 9,
-      "gregorianDate": "November 20, 2026",
-      "gregorianMonth": "November",
-      "gregorianDay": 20,
+      "gregorianDate": "December 19, 2026",
+      "gregorianMonth": "December",
+      "gregorianDay": 19,
       "gregorianYear": 2026
     },
     {
       "hijriDay": 10,
-      "gregorianDate": "November 21, 2026",
-      "gregorianMonth": "November",
-      "gregorianDay": 21,
+      "gregorianDate": "December 20, 2026",
+      "gregorianMonth": "December",
+      "gregorianDay": 20,
       "gregorianYear": 2026
     },
     {
       "hijriDay": 11,
-      "gregorianDate": "November 22, 2026",
-      "gregorianMonth": "November",
-      "gregorianDay": 22,
+      "gregorianDate": "December 21, 2026",
+      "gregorianMonth": "December",
+      "gregorianDay": 21,
       "gregorianYear": 2026
     },
     {
       "hijriDay": 12,
-      "gregorianDate": "November 23, 2026",
-      "gregorianMonth": "November",
-      "gregorianDay": 23,
+      "gregorianDate": "December 22, 2026",
+      "gregorianMonth": "December",
+      "gregorianDay": 22,
       "gregorianYear": 2026
     },
     {
       "hijriDay": 13,
-      "gregorianDate": "November 24, 2026",
-      "gregorianMonth": "November",
-      "gregorianDay": 24,
+      "gregorianDate": "December 23, 2026",
+      "gregorianMonth": "December",
+      "gregorianDay": 23,
       "gregorianYear": 2026
     },
     {
       "hijriDay": 14,
-      "gregorianDate": "November 25, 2026",
-      "gregorianMonth": "November",
-      "gregorianDay": 25,
+      "gregorianDate": "December 24, 2026",
+      "gregorianMonth": "December",
+      "gregorianDay": 24,
       "gregorianYear": 2026
     },
     {
       "hijriDay": 15,
-      "gregorianDate": "November 26, 2026",
-      "gregorianMonth": "November",
-      "gregorianDay": 26,
+      "gregorianDate": "December 25, 2026",
+      "gregorianMonth": "December",
+      "gregorianDay": 25,
       "gregorianYear": 2026
     },
     {
       "hijriDay": 16,
-      "gregorianDate": "November 27, 2026",
-      "gregorianMonth": "November",
-      "gregorianDay": 27,
+      "gregorianDate": "December 26, 2026",
+      "gregorianMonth": "December",
+      "gregorianDay": 26,
       "gregorianYear": 2026
     },
     {
       "hijriDay": 17,
-      "gregorianDate": "November 28, 2026",
-      "gregorianMonth": "November",
-      "gregorianDay": 28,
+      "gregorianDate": "December 27, 2026",
+      "gregorianMonth": "December",
+      "gregorianDay": 27,
       "gregorianYear": 2026
     },
     {
       "hijriDay": 18,
-      "gregorianDate": "November 29, 2026",
-      "gregorianMonth": "November",
-      "gregorianDay": 29,
+      "gregorianDate": "December 28, 2026",
+      "gregorianMonth": "December",
+      "gregorianDay": 28,
       "gregorianYear": 2026
     },
     {
       "hijriDay": 19,
-      "gregorianDate": "November 30, 2026",
-      "gregorianMonth": "November",
-      "gregorianDay": 30,
+      "gregorianDate": "December 29, 2026",
+      "gregorianMonth": "December",
+      "gregorianDay": 29,
       "gregorianYear": 2026
     },
     {
       "hijriDay": 20,
-      "gregorianDate": "December 1, 2026",
+      "gregorianDate": "December 30, 2026",
       "gregorianMonth": "December",
-      "gregorianDay": 1,
+      "gregorianDay": 30,
       "gregorianYear": 2026
     },
     {
       "hijriDay": 21,
-      "gregorianDate": "December 2, 2026",
+      "gregorianDate": "December 31, 2026",
       "gregorianMonth": "December",
-      "gregorianDay": 2,
+      "gregorianDay": 31,
       "gregorianYear": 2026
     },
     {
       "hijriDay": 22,
-      "gregorianDate": "December 3, 2026",
-      "gregorianMonth": "December",
-      "gregorianDay": 3,
-      "gregorianYear": 2026
+      "gregorianDate": "January 1, 2027",
+      "gregorianMonth": "January",
+      "gregorianDay": 1,
+      "gregorianYear": 2027
     },
     {
       "hijriDay": 23,
-      "gregorianDate": "December 4, 2026",
-      "gregorianMonth": "December",
-      "gregorianDay": 4,
-      "gregorianYear": 2026
+      "gregorianDate": "January 2, 2027",
+      "gregorianMonth": "January",
+      "gregorianDay": 2,
+      "gregorianYear": 2027
     },
     {
       "hijriDay": 24,
-      "gregorianDate": "December 5, 2026",
-      "gregorianMonth": "December",
-      "gregorianDay": 5,
-      "gregorianYear": 2026
+      "gregorianDate": "January 3, 2027",
+      "gregorianMonth": "January",
+      "gregorianDay": 3,
+      "gregorianYear": 2027
     },
     {
       "hijriDay": 25,
-      "gregorianDate": "December 6, 2026",
-      "gregorianMonth": "December",
-      "gregorianDay": 6,
-      "gregorianYear": 2026
+      "gregorianDate": "January 4, 2027",
+      "gregorianMonth": "January",
+      "gregorianDay": 4,
+      "gregorianYear": 2027
     },
     {
       "hijriDay": 26,
-      "gregorianDate": "December 7, 2026",
-      "gregorianMonth": "December",
-      "gregorianDay": 7,
-      "gregorianYear": 2026
+      "gregorianDate": "January 5, 2027",
+      "gregorianMonth": "January",
+      "gregorianDay": 5,
+      "gregorianYear": 2027
     },
     {
       "hijriDay": 27,
-      "gregorianDate": "December 8, 2026",
-      "gregorianMonth": "December",
-      "gregorianDay": 8,
-      "gregorianYear": 2026
+      "gregorianDate": "January 6, 2027",
+      "gregorianMonth": "January",
+      "gregorianDay": 6,
+      "gregorianYear": 2027
     },
     {
       "hijriDay": 28,
-      "gregorianDate": "December 9, 2026",
-      "gregorianMonth": "December",
-      "gregorianDay": 9,
-      "gregorianYear": 2026
+      "gregorianDate": "January 7, 2027",
+      "gregorianMonth": "January",
+      "gregorianDay": 7,
+      "gregorianYear": 2027
     },
     {
       "hijriDay": 29,
-      "gregorianDate": "December 10, 2026",
-      "gregorianMonth": "December",
-      "gregorianDay": 10,
-      "gregorianYear": 2026
+      "gregorianDate": "January 8, 2027",
+      "gregorianMonth": "January",
+      "gregorianDay": 8,
+      "gregorianYear": 2027
+    },
+    {
+      "hijriDay": 30,
+      "gregorianDate": "January 9, 2027",
+      "gregorianMonth": "January",
+      "gregorianDay": 9,
+      "gregorianYear": 2027
     }
   ],
-  "fetchedAt": "2026-12-10T06:02:24.760Z"
+  "fetchedAt": "2026-12-10T20:19:30.292Z"
 }
