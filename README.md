@@ -72,6 +72,20 @@ new one is not published yet, the script rolls forward a *provisional* 30-day
 month starting the day after the confirmed one ended, flagged with
 `"provisional": true`. Each later run replaces it as soon as ACJU catches up.
 
+**The day after a 29-day month:** if ACJU still has not published the next
+month, that day is either day 30 or day 1 of the new month. The script predicts
+it from the crescent's visibility over Colombo on the evening of day 29
+(`api/crescent.js`, Yallop's q-test) and marks the record
+`"decidedBy": "prediction"`.
+
+**Owner decision:** in the Masjid Displays dashboard, **Hijri month** (owner
+only) sets whether ACJU's latest month has 29 or 30 days. It is stored in
+Firestore `hijriDecisions/{month start date}`, read on every run, and wins over
+ACJU's estimate and the prediction until ACJU publishes the next month
+(`"decidedBy": "owner"`). An extra run at 00:05 Sri Lanka time picks it up
+right after midnight. `acjuMonth` in the JSON names the month ACJU last
+published, which is the month being decided.
+
 **When ACJU's page can't be read** (network failure, layout change, or a month
 length that isn't 29 or 30 days) the run fails loudly and leaves the stored
 data untouched, rather than overwriting it with a guess.
