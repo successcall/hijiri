@@ -9,6 +9,10 @@ on:
     # the data actually changes, so a new month is picked up within 2 hours of
     # ACJU publishing it instead of waiting for the next nightly run.
     - cron: '0 */2 * * *'
+    # 00:05 in Sri Lanka: the day after a 29-day month is decided at midnight
+    # (by the owner's dashboard decision or the crescent prediction), so make
+    # sure a run lands right after it instead of up to two hours later.
+    - cron: '35 18 * * *'
   workflow_dispatch:  # Allow manual trigger
 
 jobs:
