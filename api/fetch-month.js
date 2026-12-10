@@ -119,6 +119,8 @@ function formatLongDate(date) {
 
 /** Today's calendar date in Sri Lanka, whatever timezone this runs in. */
 function getSLToday() {
+  // Tests only: pretend today is this Sri Lanka date (YYYY-MM-DD).
+  if (process.env.HIJRI_TODAY) return parseISODate(process.env.HIJRI_TODAY);
   const iso = new Intl.DateTimeFormat('en-CA', {
     timeZone: SL_TIMEZONE, year: 'numeric', month: '2-digit', day: '2-digit'
   }).format(new Date());
