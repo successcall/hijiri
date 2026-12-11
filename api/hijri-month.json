@@ -3,10 +3,10 @@
   "hijriYear": "1448",
   "monthNameArabic": "رجب",
   "startDate": "2026-12-11",
-  "endDate": "2027-01-09",
+  "endDate": "2027-01-08",
   "currentDate": "Friday, December 11, 2026",
   "currentHijriDay": 1,
-  "totalDays": 30,
+  "totalDays": 29,
   "dates": [
     {
       "hijriDay": 1,
@@ -210,20 +210,13 @@
       "gregorianMonth": "January",
       "gregorianDay": 8,
       "gregorianYear": 2027
-    },
-    {
-      "hijriDay": 30,
-      "gregorianDate": "January 9, 2027",
-      "gregorianMonth": "January",
-      "gregorianDay": 9,
-      "gregorianYear": 2027
     }
   ],
-  "fetchedAt": "2026-12-10T20:19:30.292Z",
+  "fetchedAt": "2026-12-11T17:31:26.841Z",
   "acjuMonth": {
-    "hijriMonth": "Jumada al-Thani",
+    "hijriMonth": "Rajab",
     "hijriYear": "1448",
-    "startDate": "2026-11-12",
-    "endDate": "2026-12-10"
+    "startDate": "2026-12-11",
+    "endDate": "2027-01-08"
   }
 }
