@@ -219,5 +219,11 @@
       "gregorianYear": 2027
     }
   ],
-  "fetchedAt": "2026-12-10T20:19:30.292Z"
+  "fetchedAt": "2026-12-10T20:19:30.292Z",
+  "acjuMonth": {
+    "hijriMonth": "Jumada al-Thani",
+    "hijriYear": "1448",
+    "startDate": "2026-11-12",
+    "endDate": "2026-12-10"
+  }
 }
