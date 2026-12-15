@@ -4,8 +4,8 @@
   "monthNameArabic": "رجب",
   "startDate": "2026-12-11",
   "endDate": "2027-01-08",
-  "currentDate": "Monday, December 14, 2026",
-  "currentHijriDay": 4,
+  "currentDate": "Tuesday, December 15, 2026",
+  "currentHijriDay": 5,
   "totalDays": 29,
   "dates": [
     {
@@ -212,7 +212,7 @@
       "gregorianYear": 2027
     }
   ],
-  "fetchedAt": "2026-12-14T06:00:50.504Z",
+  "fetchedAt": "2026-12-15T04:22:27.014Z",
   "acjuMonth": {
     "hijriMonth": "Rajab",
     "hijriYear": "1448",
